@@ -50,10 +50,19 @@
                 <input type="text" class="form-control" id="barcode" placeholder="Enter hpp" wire:model="hpp">
                 @error('hpp') <span class="text-danger">{{ $message }}</span>@enderror
             </div>
-            <div class="form-group">
+            {{-- <div class="form-group">
                 <label for="is_jual">Jualable?</label>
                 <input type="checkbox" id="is_jual" wire:model="is_jual">
-            </div>
+            </div> --}}
+
+            <div class="form-group">
+    <label for="is_jual">Item Penjualan?</label>
+    <select id="is_jual" class="form-control" wire:model="is_jual">
+        <option value="1">Ya</option>
+        <option value="0">Tidak</option>
+    </select>
+</div>
+            
             <div class="form-group">
                 <label for="margin_jual">Margin Jual (%)</label>
                 <input type="number" step="0.01" min="0" class="form-control" id="margin_jual" placeholder="Enter margin percentage" wire:model="margin_jual">

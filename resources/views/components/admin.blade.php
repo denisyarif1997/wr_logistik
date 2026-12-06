@@ -1661,20 +1661,20 @@
             }
         });
 
-        // Close/collapse sidebar ONLY after successful SPA navigation
-        document.addEventListener('livewire:navigated', function() {
-            if (sidebarLinkClicked) {
-                sidebarLinkClicked = false;
-                var sidebar = document.getElementById('app-sidebar');
-                if (sidebar) {
-                    if (window.innerWidth <= 768) {
-                        sidebar.classList.remove('open');
-                    } else {
-                        sidebar.classList.add('collapsed');
-                    }
-                }
-            }
-        });
+        // Jangan auto close/collapse sidebar setelah navigasi — sidebar tetap terbuka
+        // document.addEventListener('livewire:navigated', function() {
+        //     if (sidebarLinkClicked) {
+        //         sidebarLinkClicked = false;
+        //         var sidebar = document.getElementById('app-sidebar');
+        //         if (sidebar) {
+        //             if (window.innerWidth <= 768) {
+        //                 sidebar.classList.remove('open');
+        //             } else {
+        //                 sidebar.classList.add('collapsed');
+        //             }
+        //         }
+        //     }
+        // });
 
         // Submenu toggle (Accordion style)
         document.addEventListener('click', function(e) {

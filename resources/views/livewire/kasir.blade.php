@@ -18,6 +18,23 @@
             --radius-lg: 10px;
         }
 
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --success: #34D399;
+            --success-dark: #059669;
+            --danger: #FBBF24;
+            --danger-dark: #D97706;
+            --text-primary: #E2E4E9;
+            --text-secondary: #9498A5;
+            --text-muted: #6B6F7D;
+            --bg-card: #1A1D26;
+            --bg-body: #0F1117;
+            --bg-input: #1A1D26;
+            --bg-hover: #23262F;
+            --border-color: #2B2E37;
+        }
+
         /* ===== Wrapper & Layout ===== */
         .pos-wrapper {
             font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
@@ -397,13 +414,13 @@
     </style>
 
     {{-- ===================== BRAND ===================== --}}
-    <div class="pos-brand">
+   <!--  <div class="pos-brand">
         <div class="pos-brand-icon">
             <i class="ri-store-2-line"></i>
         </div>
         <div class="pos-brand-text">SUPER CASHIER</div>
         <div class="pos-brand-sub">E-RESEP SAUNDERS</div>
-    </div>
+    --> 
 
     <div class="pos-main">
 

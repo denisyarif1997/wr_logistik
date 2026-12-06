@@ -427,7 +427,34 @@
 
     {{-- Chart Scripts --}}
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        if (window.dashboardChartNavigationHandler) {
+            document.removeEventListener('livewire:navigated', window.dashboardChartNavigationHandler);
+            document.removeEventListener('DOMContentLoaded', window.dashboardChartNavigationHandler);
+        }
+
+        if (window.dashboardChartCleanupHandler) {
+            document.removeEventListener('livewire:navigating', window.dashboardChartCleanupHandler);
+        }
+
+        window.dashboardChartNavigationHandler = function() {
+            if (typeof Chart === 'undefined') {
+                return;
+            }
+
+            const canvases = ['activityChart', 'kategoriChart', 'monthlyChart', 'topStokChart']
+                .map(id => document.getElementById(id));
+
+            if (canvases.some(canvas => !canvas)) {
+                return;
+            }
+
+            canvases.forEach(canvas => {
+                const existingChart = Chart.getChart(canvas);
+                if (existingChart) {
+                    existingChart.destroy();
+                }
+            });
+
             // ==================== CHART 1: Line Chart ====================
             const ctx1 = document.getElementById('activityChart').getContext('2d');
             new Chart(ctx1, {
@@ -645,7 +672,31 @@
                     }
                 }
             });
-        });
+
+        };
+
+        window.dashboardChartCleanupHandler = function() {
+            if (typeof Chart === 'undefined') {
+                return;
+            }
+
+            ['activityChart', 'kategoriChart', 'monthlyChart', 'topStokChart'].forEach(id => {
+                const canvas = document.getElementById(id);
+                const chart = canvas ? Chart.getChart(canvas) : null;
+                if (chart) {
+                    chart.destroy();
+                }
+            });
+        };
+
+        document.addEventListener('livewire:navigated', window.dashboardChartNavigationHandler);
+        document.addEventListener('livewire:navigating', window.dashboardChartCleanupHandler);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', window.dashboardChartNavigationHandler, { once: true });
+        } else {
+            window.dashboardChartNavigationHandler();
+        }
     </script>
 
     @endrole

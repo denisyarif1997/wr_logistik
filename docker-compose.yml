@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logistik_app
+    volumes:
+      - .:/var/www
+    networks:
+      - logistik_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: logistik_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - logistik_net
+
+  db:
+    image: mysql:8.0
+    container_name: logistik_db
+    environment:
+      MYSQL_DATABASE: logistik_warehouse
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - logistik_net
+
+networks:
+  logistik_net:
+    driver: bridge
+
+volumes:
+  db_data:
